@@ -1,9 +1,19 @@
 <?php
 require_once 'classes/Buku.php';
+require_once 'classes/Mahasiswa.php';
+require_once 'classes/Dosen.php';
+require_once 'classes/Umum.php';
 
-$buku = new Buku("B001", "Pemrograman PHP", "Andi", 5);
+$daftarAnggota = [
+    new Mahasiswa("Ika"),
+    new Dosen("Pak Budi"),
+    new Umum("Siti"),
+];
 
-echo "Kode: " . $buku->getKode() . "<br>";
-echo "Judul: " . $buku->getJudul() . "<br>";
-echo "Penulis: " . $buku->getPenulis() . "<br>";
-echo "Stok: " . $buku->getStok();
+foreach ($daftarAnggota as $a) {
+    echo $a->getNama() . " | " . $a->getStatus()
+       . " | Maks: " . $a->getMaxPinjam() . " buku"
+       . " | Lama: " . $a->getLamaPinjam() . " hari"
+       . " | Denda: Rp" . $a->getTarifDenda()
+       . " | Level: " . $a->getLevel() . "<br>";
+}

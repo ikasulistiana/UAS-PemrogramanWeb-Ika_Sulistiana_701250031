@@ -22,4 +22,9 @@ class Anggota {
         }
         return "Bronze";
     }
+
+    public function getStatus() { return "Anggota"; }
+    public function getMaxPinjam() { return 1; }
+    public function getLamaPinjam() { return 3; }
+    public function getTarifDenda() { return 1000; }
 }
