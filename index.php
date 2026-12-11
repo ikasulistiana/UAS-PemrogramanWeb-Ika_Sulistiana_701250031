@@ -17,3 +17,14 @@ foreach ($daftarAnggota as $a) {
        . " | Denda: Rp" . $a->getTarifDenda()
        . " | Level: " . $a->getLevel() . "<br>";
 }
+
+require_once 'classes/Peminjaman.php';
+
+$ika = $daftarAnggota[0];
+$buku = new Buku("B001", "Pemrograman PHP", "Andi", 5);
+$pinjam = new Peminjaman($ika, $buku, "2026-12-01");
+$pinjam->prosesKembali("2026-12-12");
+
+echo "<br>Terlambat: " . $pinjam->hitungKeterlambatan() . " hari<br>";
+echo "Denda: Rp" . $pinjam->getDenda() . "<br>";
+echo "Poin Ika: " . $ika->getPoin();
